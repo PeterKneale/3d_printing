@@ -26,11 +26,11 @@ show_wall   = true;     // ghost wall behind the bracket
 
 // ---------- the pot (mm) ----------
 
-pot_bottom_d = 110;
-pot_top_d    = 120;
+pot_bottom_d = 95;
+pot_top_d    = 115;
 pot_h        = 120;
 
-seat_depth     = 70;    // how much pot hangs below the ring's TOP edge
+seat_depth     = 90;    // how much pot hangs below the ring's TOP edge
 grip_clearance = 0.2;   // radial slack in the bore; note: every extra
                         // 0.1 mm lets this taper sit ~2.4 mm deeper
 
@@ -39,7 +39,7 @@ grip_clearance = 0.2;   // radial slack in the bore; note: every extra
 tilt           = 30;    // how far the pot leans down-and-out
 band_height    = 15;
 band_thickness = 4;
-wall_clearance = 5;     // minimum gap between pot and wall
+wall_clearance = 0;     // minimum gap between pot and wall
 standoff_manual = -1;   // -1 = auto-compute from wall_clearance
 
 // dovetail joint
