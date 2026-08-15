@@ -6,7 +6,9 @@ A parametric OpenSCAD system for a wall-mounted hanging garden, printed on
 a Bambu Lab P2S. Tapered plant pots sit in tilted collars that slide into
 wall brackets via a dovetail cleat. The dovetail is a shared contract: any
 accessory with a matching tongue hangs on any bracket. Current accessories
-are a drip irrigation tube arm and a mini bracket for light items.
+are a mini bracket for light items and a drip catcher that hangs in a mini
+bracket below a pot and drops its drainage onto the soil at the high edge
+of the pot below, keeping dirty water off the leaves.
 
 ## Layout
 
@@ -57,13 +59,21 @@ stl/               generated output, not source. Safe to delete.
   tapered to match. Sensitivity: every 0.1 mm of radial clearance lets
   the default taper seat ~2.4 mm deeper.
 - **Channel budget.** The full bracket's channel is
-  `plate_h - channel_floor` = 68 mm. Collar tongue 50 + tube arm 16 = 66.
-  Anything stacking in that channel must fit the remainder. The echo in
-  main.scad reports usage; keep it accurate.
+  `plate_h - channel_floor` = 68 mm. The collar's tongue uses 50, leaving
+  18 for anything stacking above it. The echo in main.scad reports usage;
+  keep it accurate.
 - **Load direction.** The dovetail is strong in straight-down pull. Long
   horizontal reach levers the tongue's top out of the channel, so
   load-bearing accessories want the full 50 mm tongue, never the 16 mm
   stacker. Mini bracket (32 mm channel, two screws) is light duty only.
+- **The drip catcher's water path is derived, not guessed.** The dish
+  spans from the spine to catcher_margin past the pot's drip edge, and
+  the drain hole sits catcher_inset inside the lower pot's high rim,
+  both computed in parts/drip_catcher.scad from the collar's ring
+  maths. The basin floor is a cone apexing at the drain so the dish
+  empties fully; the drip ring groove in the underside makes water
+  detach there instead of creeping along the base. The echo reports
+  the mini bracket mounting distance below the pot's bracket.
 
 ## Printing knowledge
 
@@ -71,7 +81,9 @@ stl/               generated output, not source. Safe to delete.
   Dovetail flank overhang is ~34 degrees, safe.
 - Collar: ring flat, spine leaning 30 degrees. Needs tree supports, on
   build plate only, solely under the tongue's tail end.
-- Tube arm: modelled in print orientation already, no supports.
+- Drip catcher: modelled in print orientation already, flat with the
+  dish up, no supports. The only bridge is the small drip ring groove
+  in the underside, which prints fine.
 - 4 to 5 walls, 15 to 30 percent infill. PLA for prototypes only. PETG
   minimum outdoors, ASA for long UV exposure (rural NSW sun).
 - `fit` = 0.3 per side is the starting dovetail clearance. Tune by
@@ -107,24 +119,15 @@ including config. On macOS the binary is
 
 ## Backlog
 
-1. **Drip catcher** (requested, not yet built): a shallow dish on an arm,
-   same dovetail tongue, mounted in a mini bracket below a pot to catch
-   drainage. Design notes: it has reach, so give it a long tongue (use
-   the mini bracket's full 32 mm, or target the full bracket); dish
-   diameter ~ pot_bottom_d + margin; a raised lip ~8 mm; print flat,
-   dish up, which likely needs the arm at dish-rim height or a gentle
-   supported ramp. Watch clearance to the tilted pot bottom above it:
-   reuse the ghost pot maths to place a ghost of the pot from the
-   bracket above.
-2. Optional gussets between collar spine and ring for stiffness at
+1. Optional gussets between collar spine and ring for stiffness at
    higher tilts or heavier pots.
-3. Mini collar variant (shorter dt_length) sized to the mini bracket for
+2. Mini collar variant (shorter dt_length) sized to the mini bracket for
    herb pots.
-4. MakerWorld publication: flatten the include chain into a single file,
+3. MakerWorld publication: flatten the include chain into a single file,
    add Customizer annotations, wrap plates in mw_plate_N() and the
    preview in mw_assembly_view(). Keep the multi-file layout as the
    source of truth and generate the flat file, don't hand-maintain two.
-5. Makefile with per-part targets so `make -j4` parallelises exports and
+4. Makefile with per-part targets so `make -j4` parallelises exports and
    only rebuilds parts whose sources changed.
 
 ## Context that saves rediscovery
@@ -132,7 +135,8 @@ including config. On macOS the binary is
 - Owner: Peter (GitHub: peterkneale). Printer: Bambu P2S, 0.4 hardened
   steel nozzle, textured PEI plate, AMS. Bambu Studio for slicing.
 - Pots: tapered, default 110 mm bottom, 120 mm top, 120 mm high.
-- "4 mm" Australian micro irrigation tube is typically 4 mm ID / ~6 mm
-  OD. `tube_od` means OUTSIDE diameter. Measure the actual tube.
+- The drip chain is tube-free by design: an earlier tube-drain version
+  was rejected because dirt blocks small tubes. Water free-falls from
+  the catcher's 8 mm hole instead. Keep drain openings generous.
 - The full brackets and mini brackets share screw x-spacing (±20 mm from
   centre) deliberately, so one drilling jig does both. Preserve this.

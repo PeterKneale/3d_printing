@@ -17,7 +17,7 @@ set -euo pipefail
 model="main.scad"
 outdir="stl"
 
-all_parts=(collar bracket mini_bracket tube_arm)
+all_parts=(collar bracket mini_bracket drip_catcher)
 
 # ---------- checks ----------
 

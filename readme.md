@@ -13,8 +13,8 @@ matching tongue hangs on any bracket.
 |------|------|--------------|
 | Bracket | `parts/bracket.scad` | Screws to the wall, carries a 68 mm dovetail channel |
 | Collar | `parts/collar.scad` | Tilted ring that grips the pot, 50 mm tongue |
-| Tube arm | `parts/tube_arm.scad` | Drip irrigation arm, 16 mm tongue that stacks above the collar |
 | Mini bracket | `parts/mini_bracket.scad` | Short 32 mm channel for light accessories |
+| Drip catcher | `parts/drip_catcher.scad` | Dish that hangs in a mini bracket below a pot and drops drainage onto the soil of the pot below |
 
 The full bracket and mini bracket share screw - [Wall Garden](#wall-garden)
 
@@ -36,14 +36,15 @@ Open `main.scad` in OpenSCAD. It is the only file you open or render.
 Pick what to see with the switches at the top:
 
 ```openscad
-part        = "both";   // "collar" | "bracket" | "mini_bracket" | "tube_arm" | "both"
+part        = "both";   // "collar" | "bracket" | "mini_bracket"
+                        // | "drip_catcher" | "both"
 print_ready = false;    // false = assembled preview, true = laid out flat
 show_pot    = true;     // ghost pot in the preview
 show_wall   = true;     // ghost wall behind the bracket
-show_tube   = true;     // ghost drip tube through the arm
+show_drip   = true;     // ghost water path through the drip catcher
 ```
 
-Ghost geometry (pot, wall, tube) appears in the preview only and is
+Ghost geometry (pot, wall, water) appears in the preview only and is
 never exported.
 
 ### Customising
@@ -57,9 +58,14 @@ commented with units. The ones you are most likely to touch:
 - `fit`: dovetail sliding clearance per side (default 0.3 mm). Tune it
   by reprinting just the bracket, which is small and fast. Rattly: 0.2.
   Tight: 0.4.
-- `tube_od`: OUTSIDE diameter of your drip tube. Australian "4 mm"
-  micro irrigation tube is typically 4 mm ID and about 6 mm OD, so
-  measure the actual tube.
+To chain pots, hang a drip catcher in a mini bracket below each pot.
+Drips leave the tilted pot at its lowest rim point, so the dish spans
+from just off the wall to `catcher_margin` beyond that point, and its
+cone floor falls to a generous drain hole placed so the water drops
+straight onto the soil just inside the high rim of the pot below.
+Dirty drainage feeds the next pot without landing on its leaves, and
+there is no tube to block with dirt. The render echoes how far below
+the pot's bracket to mount the mini bracket.
 
 ### Exporting
 
@@ -86,7 +92,8 @@ P2S). Every part exports in print orientation.
   supports. The dovetail flank overhang is about 34 degrees.
 - **Collar:** ring flat, spine leaning 30 degrees. Needs tree supports
   on the build plate only, solely under the tongue's tail end.
-- **Tube arm:** modelled in print orientation, no supports.
+- **Drip catcher:** modelled in print orientation, flat with the dish
+  up, no supports.
 - 4 to 5 walls, 15 to 30 percent infill.
 - **Material:** PLA for prototypes only. PETG minimum outdoors, ASA for
   long UV exposure.

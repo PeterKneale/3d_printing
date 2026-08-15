@@ -3,9 +3,8 @@
 // what to see with the switches below (or override from the CLI with
 // -D, which beats any assignment in these files).
 //
-//   openscad -o collar.stl  -D 'part="collar"'   -D 'print_ready=true' main.scad
-//   openscad -o bracket.stl -D 'part="bracket"'  -D 'print_ready=true' main.scad
-//   openscad -o arm.stl     -D 'part="tube_arm"' -D 'print_ready=true' main.scad
+//   openscad -o collar.stl -D 'part="collar"'       -D 'print_ready=true' main.scad
+//   openscad -o dish.stl   -D 'part="drip_catcher"' -D 'print_ready=true' main.scad
 //
 // Layout of the project:
 //   config.scad        every parameter, and nothing else
@@ -15,11 +14,12 @@
 
 // ---------- what to render ----------
 
-part        = "both";   // "collar" | "bracket" | "mini_bracket" | "tube_arm" | "both"
+part        = "both";   // "collar" | "bracket" | "mini_bracket"
+                        // | "drip_catcher" | "both"
 print_ready = false;    // false = assembled preview, true = laid out flat
 show_pot    = true;     // ghost pot in the preview
 show_wall   = true;     // ghost wall behind the bracket
-show_tube   = true;     // ghost drip tube through the arm
+show_drip   = true;     // ghost water path through the drip catcher
 
 // ---------- the system ----------
 
@@ -28,10 +28,12 @@ include <lib/dovetail.scad>
 include <parts/collar.scad>
 include <parts/bracket.scad>
 include <parts/mini_bracket.scad>
-include <parts/tube_arm.scad>
+include <parts/drip_catcher.scad>   // needs the collar's ring maths
 
-echo(str("channel used: ", dt_length + arm_tongue_len,
+echo(str("channel used: ", dt_length,
          " of ", plate_h - channel_floor, " mm"));
+echo(str("mini channel used: ", catcher_tongue_len,
+         " of ", mini_plate_h - mini_channel_floor, " mm"));
 
 // ---------- assembled preview ----------
 
@@ -44,15 +46,18 @@ module assembly() {
         if (show_pot) ghost_pot();
     }
 
-    // tube arm stacked on the collar's tongue
-    translate([0, 0, channel_floor + dt_length]) {
-        tube_arm();
-        if (show_tube) ghost_tube();
+    // drip catcher in its own mini bracket, hung below the pot; the
+    // ghost stream shows the water path down to the next pot's soil
+    translate([0, 0, -catcher_rise]) {
+        drip_catcher();
+        translate([0, 0, -mini_channel_floor])
+            mini_bracket();
+        if (show_drip) ghost_drip();
     }
 
     if (show_wall)
-        %translate([-150, plate_t, -150])
-            cube([300, 3, 400]);
+        %translate([-150, plate_t, -260])
+            cube([300, 3, 510]);
 }
 
 // ---------- dispatch ----------
@@ -69,16 +74,20 @@ else if (part == "mini_bracket") {
     if (print_ready) mini_bracket_print();
     else mini_bracket();
 }
-else if (part == "tube_arm") {
-    tube_arm();
-    if (!print_ready && show_tube) ghost_tube();
+else if (part == "drip_catcher") {
+    if (print_ready) drip_catcher_print();
+    else {
+        drip_catcher();
+        if (show_pot)  ghost_pot_above();
+        if (show_drip) ghost_drip();
+    }
 }
 else {
     if (print_ready) {
         collar_print();
         translate([outer_r + plate_w, 0, 0]) bracket_print();
         translate([outer_r + plate_w, plate_h + 15, 0]) mini_bracket_print();
-        translate([-(outer_r + 60), 0, 0]) tube_arm();
+        translate([0, catcher_reach + dish_out_r + 20, 0]) drip_catcher_print();
     } else {
         assembly();
     }

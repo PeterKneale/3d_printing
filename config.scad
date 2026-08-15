@@ -49,17 +49,23 @@ channel_floor = 12;     // channel starts this far up
 mini_plate_h       = 40;
 mini_channel_floor = 8;    // usable channel = mini_plate_h - this
 
-// ---------- drip tube arm ----------
+// ---------- drip catcher ----------
+// hangs in its own mini bracket below a pot, catches its drainage at
+// the drip edge and drops it through a drain hole onto the soil at
+// the high edge of the pot below, keeping dirty water off the leaves
 
-tube_od        = 4;     // outside diameter of the drip tube: 3, 4 or 5
-tube_reach     = 70;    // plate face to tube centreline
-tube_grip      = 0.2;   // extra bore diameter over the tube
-arm_tongue_len = 16;    // its share of the channel above the collar
-arm_w          = 10;
-arm_h          = 8;
-clip_size      = 12;
-clip_h         = 14;
-slot_ratio     = 0.75;  // slot width as a fraction of tube OD
+catcher_margin     = 15;  // dish extends this far beyond the pot's
+                          // drip edge (drips leave at the lowest point)
+catcher_wall       = 3;   // dish wall and floor thickness
+catcher_lip        = 8;   // freeboard above the floor's high (front) edge
+catcher_slope      = 3;   // degrees of floor fall toward the drain
+catcher_tongue_len = 32;  // fills the mini bracket's channel exactly
+catcher_drain_d    = 8;   // drain hole; generous so dirt cannot block it
+catcher_inset      = 10;  // water drops this far inside the lower pot's
+                          // high rim
+catcher_drop       = 25;  // dish rim this far below the pot's lowest
+                          // drip point (sets the preview and the echoed
+                          // mounting distance)
 
 // ---------- rendering ----------
 

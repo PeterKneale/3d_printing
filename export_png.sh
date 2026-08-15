@@ -10,8 +10,8 @@ img_h=600
 
 # camera target: the point the camera looks at (model coordinates, mm)
 look_x=0
-look_y=-50
-look_z=0
+look_y=-60
+look_z=-40
 
 # camera orientation: rotations around each axis, degrees
 #   rot_x: pitch. 0 = top-down view, 90 = side-on at horizon level, 60 = looking down at 30 degrees
@@ -22,7 +22,7 @@ rot_y=0
 rot_z=45
 
 # camera distance from the target, mm. Bigger = zoomed out
-dist=600
+dist=950
 
 openscad -o "$out" \
   --imgsize="${img_w},${img_h}" \

@@ -30,8 +30,8 @@ img_h=600
 # look-at point (model coordinates, mm). Adjust to the model's centre
 # so the swing pivots around the product, not the origin.
 look_x=0
-look_y=-50
-look_z=0
+look_y=-60
+look_z=-40
 
 # pitch: degrees looking down at the model (90 = side-on, 60 = from above)
 rot_x=60
@@ -42,7 +42,7 @@ rot_y=0
 yaws=(10 11 13 14 16 18 20 22 26 32 39 45 50 55 60 65 70 75 80 85 90 95 100 105 110 115 120 125 130 135 140 145 150 153 155 157 158)
 
 # camera distance, mm. Bigger = zoomed out
-dist=600
+dist=950
 
 # GIF frame rate
 fps=12
